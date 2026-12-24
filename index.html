@@ -1,1010 +1,339 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oluseyi Noah Adebanjo - Childhood Historian & Digital Archivist</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            background: #0a0a0f;
-            min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: white;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oluseyi Noah Adebanjo - Childhood Historian &amp; Digital Archivist</title>
+<meta name="description" content="Oluseyi Noah Adebanjo is a childhood historian and digital archivist. Safe Children. Safe Society.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#EDE3CC;color:#231D16;font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.6}
+a{color:#7E2A1F;text-underline-offset:3px}
+a:hover{color:#5A1B13}
+:focus-visible{outline:3px solid #7E2A1F;outline-offset:3px}
+.mono{font-family:'Courier Prime',monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:64px}
+.eyebrow{font-family:'Courier Prime',monospace;font-size:13px;color:#5A4F40;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,h4{font-family:'Fraunces',serif;line-height:1.15;margin:0}
+h2{font-size:40px;font-weight:700;margin-top:10px}
 
-        /* Background */
-        .background {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
-            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #0a0a0f 100%);
-        }
-        .background::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background:
-                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
-            animation: gradientShift 8s ease-in-out infinite;
-        }
-        @keyframes gradientShift {
-            0%, 100% { transform: translateX(0) translateY(0); opacity: 1; }
-            25% { transform: translateX(-10px) translateY(-10px); opacity: 0.8; }
-            50% { transform: translateX(10px) translateY(10px); opacity: 0.9; }
-            75% { transform: translateX(-5px) translateY(15px); opacity: 0.7; }
-        }
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:#2B2118;padding-top:14px}
+nav .wrap{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+nav a.tab{font-family:'Courier Prime',monospace;font-size:14px;color:#231D16;padding:11px 20px 9px;background:#D7BD84;border:1.5px solid #231D16;border-bottom:0;border-radius:10px 10px 0 0;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+nav a.tab:hover{background:#E6CF9C}
+nav a.tab[aria-current="true"]{background:#EDE3CC;font-weight:700}
 
-        /* Particles */
-        .particle {
-            position: absolute;
-            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
-            border-radius: 50%; opacity: 0.6;
-            animation: float 6s ease-in-out infinite;
-            will-change: transform;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.6; }
-            33% { transform: translateY(-30px) rotate(120deg) scale(1.1); opacity: 0.8; }
-            66% { transform: translateY(30px) rotate(240deg) scale(0.9); opacity: 0.4; }
-        }
-        .particle:nth-child(1) { width: 4px; height: 4px; top: 20%; left: 10%; animation-delay: 0s; }
-        .particle:nth-child(2) { width: 6px; height: 6px; top: 60%; left: 85%; animation-delay: 2s; }
-        .particle:nth-child(3) { width: 3px; height: 3px; top: 40%; left: 70%; animation-delay: 4s; }
-        .particle:nth-child(4) { width: 5px; height: 5px; top: 80%; left: 15%; animation-delay: 1s; }
-        .particle:nth-child(5) { width: 7px; height: 7px; top: 15%; left: 90%; animation-delay: 3s; }
-        .particle:nth-child(6) { width: 4px; height: 4px; top: 70%; left: 50%; animation-delay: 5s; }
-        .particle:nth-child(7) { width: 6px; height: 6px; top: 30%; left: 30%; animation-delay: 1.5s; }
-        .particle:nth-child(8) { width: 5px; height: 5px; top: 90%; left: 75%; animation-delay: 2.5s; }
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:72px;padding-bottom:40px}
+.card{position:relative;background:#FBF6E7;border:1.5px solid #231D16;box-shadow:8px 10px 0 #C9B88F;padding:44px 40px 64px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#C6D4DC 35px,#C6D4DC 36px)}
+.card .redline{position:absolute;left:0;right:0;top:84px;height:2px;background:#B5372A}
+.card .hole{position:absolute;left:50%;bottom:16px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#EDE3CC;border:1.5px solid #231D16}
+.card h1{margin:44px 0 0;font-weight:700;font-size:54px;letter-spacing:-.01em}
+.card p{margin:20px 0 0;font-family:'Courier Prime',monospace;font-size:19px;line-height:1.5}
+.photo{flex:0 1 340px;min-width:260px}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:10px solid #FBF6E7;box-shadow:0 0 0 1.5px #231D16,6px 8px 0 #C9B88F}
+.photo figcaption{margin-top:22px;font-family:'Courier Prime',monospace;font-size:13px;color:#5A4F40}
+.stamps{display:flex;flex-wrap:wrap;gap:20px 22px;margin-top:22px;padding-bottom:64px}
+.stamp{border:2.5px solid #7E2A1F;color:#7E2A1F;padding:10px 16px;font-family:'Courier Prime',monospace;font-weight:700;font-size:15px;border-radius:4px}
+.stamp:nth-child(1){transform:rotate(-1.5deg)}.stamp:nth-child(2){transform:rotate(1.2deg)}.stamp:nth-child(3){transform:rotate(-.8deg)}.stamp:nth-child(4){transform:rotate(1.6deg)}.stamp:nth-child(5){transform:rotate(-1.1deg)}
 
-        /* Navigation */
-        nav {
-            position: fixed; top: 0; width: 100%;
-            background: rgba(10, 10, 15, 0.95);
-            padding: 11px 0; z-index: 1000;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-        }
-        nav ul {
-            list-style: none; display: flex; justify-content: center;
-            align-items: center; gap: 4px; margin: 0; padding: 0 20px; flex-wrap: wrap;
-        }
-        nav a {
-            color: rgba(255, 255, 255, 0.72);
-            text-decoration: none; padding: 8px 15px; border-radius: 20px;
-            transition: all 0.3s ease; font-weight: 500; font-size: 0.88rem;
-            display: block; text-align: center; border: 1px solid transparent;
-        }
-        nav a:hover {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
-            color: white; transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.25);
-            border-color: rgba(102, 126, 234, 0.4);
-        }
-        nav a.active {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.35), rgba(118, 75, 162, 0.35));
-            color: white; border-color: rgba(102, 126, 234, 0.6);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
-        }
+/* finding aid */
+.aid{background:#F7F0DC;border-top:1.5px solid #231D16}
+.aid.last{border-bottom:1.5px solid #231D16}
+.aid .wrap{padding-top:72px;padding-bottom:72px}
+.lede{max-width:760px}
+.field{font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;color:#7E2A1F;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.cols{display:flex;flex-wrap:wrap;gap:36px 56px;margin-top:36px}
+.cols>div{flex:1 1 340px;min-width:0}
+.cols h3{font-size:24px;margin-bottom:14px}
+.edu{border-top:1.5px solid #231D16;padding:16px 0}
+.edu h4{font-size:20px}
+.edu .meta{color:#5A4F40;font-size:15px;margin-top:4px}
+.edu p{margin:10px 0 0}
+.terms{list-style:none;padding:0;margin:0;font-family:'Courier Prime',monospace}
+.terms li{padding:10px 0;border-top:1px dotted #8A7B62}
+.epigraph{margin:48px 0 0;padding:0;max-width:720px;font-family:'Fraunces',serif;font-size:24px;line-height:1.4}
+.epigraph cite{display:block;margin-top:10px;font-family:'Courier Prime',monospace;font-size:14px;font-style:normal;color:#5A4F40}
+.series-head{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;border-bottom:1.5px solid #231D16;padding-bottom:22px;margin-bottom:8px}
+.series-head .s{flex:0 0 100px;white-space:nowrap;font-family:'Courier Prime',monospace;font-weight:700;color:#7E2A1F}
+.series-head .t{flex:1 1 300px;min-width:0}
+.series-head .t h2{margin:0;font-size:40px}
+.series-head .x{flex:0 0 auto;font-family:'Courier Prime',monospace;font-size:14px;text-align:right}
+.group{font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;color:#7E2A1F;letter-spacing:.06em;text-transform:uppercase;margin:36px 0 4px}
+.folder{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px dotted #8A7B62;padding:18px 0}
+.fl{flex:0 0 90px;font-family:'Courier Prime',monospace;font-size:14px;color:#5A4F40;padding-top:3px}
+.fb{flex:1 1 320px;min-width:0}
+.fd{flex:0 0 170px;font-family:'Courier Prime',monospace;font-size:14px;text-align:right}
+.fb h3,.fb h4{font-size:22px;font-weight:700}
+.fb p{margin:6px 0 0}
+.fb .sub{color:#5A4F40;font-size:15px;font-family:'Courier Prime',monospace}
+.fb .go{display:inline-block;margin-top:8px;font-family:'Courier Prime',monospace;font-weight:700;font-size:15px}
+.chips{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1.5px solid #231D16;background:#FBF6E7;padding:3px 12px;font-family:'Courier Prime',monospace;font-size:14px}
 
-        /* Sections */
-        .section {
-            padding: 100px 20px 60px;
-            max-width: 1200px; margin: 0 auto;
-            position: relative; min-height: 100vh;
-            scroll-margin-top: 70px;
-        }
-        .section-title {
-            font-size: 2.8rem; margin-bottom: 10px; text-align: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .section-subtitle {
-            text-align: center; color: rgba(255,255,255,0.42);
-            font-size: 0.82rem; margin-bottom: 50px;
-            text-transform: uppercase; letter-spacing: 2.5px;
-        }
+/* contact */
+.slipwrap{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;padding-top:72px;padding-bottom:72px}
+.slipwrap>div{flex:1 1 380px;min-width:0}
+.slip{background:#FBF6E7;border:1.5px solid #231D16;box-shadow:8px 10px 0 #C9B88F;padding:32px}
+.slip .h{font-family:'Courier Prime',monospace;font-weight:700;font-size:15px;color:#7E2A1F;border-bottom:2px solid #7E2A1F;padding-bottom:10px}
+.slip dl{margin:18px 0 0}
+.slip dt{font-family:'Courier Prime',monospace;font-size:13px;color:#5A4F40;margin-top:16px}
+.slip dd{margin:2px 0 0;overflow-wrap:anywhere}
+.btn{display:inline-block;margin-top:28px;padding:13px 28px;background:#7E2A1F;color:#FBF6E7;border-radius:3px;font-family:'Courier Prime',monospace;font-weight:700;font-size:16px;text-decoration:none}
+.btn:hover{background:#5A1B13;color:#FBF6E7}
+.reg{width:100%;border-collapse:collapse;margin-top:8px}
+.reg th{font-family:'Courier Prime',monospace;font-size:13px;text-align:left;color:#5A4F40;padding:8px 12px 8px 0;border-bottom:1.5px solid #231D16}
+.reg td{padding:14px 12px 14px 0;border-bottom:1px dotted #8A7B62;vertical-align:top}
+.reg td:last-child,.reg th:last-child{font-family:'Courier Prime',monospace;font-size:14px;white-space:nowrap}
+footer{background:#2B2118;color:#D9CDB0;font-family:'Courier Prime',monospace;font-size:13px;padding:22px 32px;text-align:center}
 
-        /* HOME */
-        #home {
-            text-align: center; padding-top: 120px; min-height: 100vh;
-            display: flex; flex-direction: column; justify-content: center;
-            align-items: center;
-            position: relative; z-index: 0; overflow: hidden;
-        }
-        .home-video-bg {
-            position: absolute; inset: 0; width: 100%; height: 100%;
-            object-fit: cover; object-position: center; z-index: -1;
-        }
-        .home-video-overlay {
-            position: absolute; inset: 0; z-index: -1; pointer-events: none;
-            background: linear-gradient(135deg, rgba(10,10,15,0.82) 0%, rgba(22,33,62,0.72) 50%, rgba(15,52,96,0.7) 100%);
-        }
-        .profile-image {
-            width: 200px; height: 200px; border-radius: 50%;
-            margin: 0 auto 30px; overflow: hidden;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            padding: 4px; position: relative;
-            transition: all 0.4s ease;
-        }
-        .profile-image::before {
-            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
-            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
-            border-radius: 50%; z-index: -1; animation: borderRotate 3s linear infinite;
-        }
-        @keyframes borderRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .profile-image:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3); }
-        .profile-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-
-        .name {
-            font-size: 3.2rem; font-weight: 700; margin-bottom: 10px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: textGlow 2s ease-in-out infinite alternate;
-        }
-        @keyframes textGlow {
-            from { filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5)); }
-            to { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8)); }
-        }
-        .title {
-            font-size: 1.2rem; color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 8px; font-weight: 300; letter-spacing: 1px;
-        }
-        .slogan {
-            font-size: 0.95rem; color: #f093fb; font-style: italic;
-            letter-spacing: 0.3px; margin-bottom: 32px; font-weight: 500;
-        }
-
-        /* Three typewriter cards side by side */
-        .typewriter-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            max-width: 860px;
-            margin: 0 auto 32px;
-            width: 100%;
-        }
-        .typewriter-card {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: 18px 14px;
-            backdrop-filter: blur(10px);
-        }
-        .typewriter-label {
-            font-size: 0.7rem; color: rgba(255,255,255,0.38);
-            text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;
-        }
-        .typewriter {
-            font-size: 0.95rem; font-weight: 600; min-height: 26px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .typewriter-text {
-            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .cursor {
-            display: inline-block; background-color: #667eea;
-            margin-left: 3px; width: 2px; animation: blink 1s infinite; flex-shrink: 0;
-        }
-        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
-
-        /* Awards strip */
-        .awards-strip {
-            display: flex; flex-wrap: wrap; justify-content: center;
-            gap: 8px; margin: 0 auto 36px; max-width: 820px;
-        }
-        .award-badge {
-            background: linear-gradient(135deg, rgba(102,126,234,0.12), rgba(118,75,162,0.12));
-            border: 1px solid rgba(102,126,234,0.25);
-            border-radius: 20px; padding: 5px 13px;
-            font-size: 0.8rem; color: rgba(255,255,255,0.78);
-            white-space: nowrap;
-        }
-        .award-badge span { color: #f093fb; margin-right: 4px; }
-
-        /* Social links */
-        .social-links {
-            display: flex; justify-content: center; gap: 18px;
-        }
-        .social-link {
-            width: 58px; height: 58px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            text-decoration: none; color: white; font-size: 1.55rem;
-            transition: all 0.4s ease; backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.1);
-            position: relative; overflow: hidden;
-        }
-        .social-link::before {
-            content: ''; position: absolute; top: 50%; left: 50%;
-            width: 0; height: 0;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border-radius: 50%; transition: all 0.4s ease;
-            transform: translate(-50%, -50%); z-index: -1;
-        }
-        .social-link:hover::before { width: 100%; height: 100%; }
-        .social-link:hover { transform: translateY(-6px) scale(1.1); box-shadow: 0 12px 28px rgba(102,126,234,0.3); }
-
-        /* ABOUT */
-        .about-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px;
-        }
-        .about-bio {
-            background: rgba(255,255,255,0.05); padding: 32px; border-radius: 18px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .about-bio:hover { background: rgba(255,255,255,0.07); transform: translateY(-4px); }
-        .about-bio p { color: rgba(255,255,255,0.82); margin-bottom: 14px; font-size: 1rem; }
-        .about-bio p:last-child { margin-bottom: 0; }
-
-        .education-card {
-            background: rgba(255,255,255,0.05); padding: 32px; border-radius: 18px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .education-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-4px); }
-        .edu-label {
-            font-size: 0.7rem; color: rgba(255,255,255,0.38);
-            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
-        }
-        .edu-degree { font-size: 1.3rem; font-weight: 700; color: #667eea; margin-bottom: 6px; }
-        .edu-school { font-size: 1rem; color: rgba(255,255,255,0.82); margin-bottom: 5px; }
-        .edu-detail { font-size: 0.88rem; color: rgba(255,255,255,0.52); margin-bottom: 4px; line-height: 1.5; }
-        .edu-detail a { color: #f093fb; text-decoration: none; transition: opacity 0.2s; }
-        .edu-detail a:hover { opacity: 0.75; text-decoration: underline; }
-        .edu-gpa {
-            display: inline-block; margin-top: 14px;
-            background: linear-gradient(135deg, rgba(102,126,234,0.18), rgba(118,75,162,0.18));
-            border: 1px solid rgba(102,126,234,0.3); border-radius: 12px;
-            padding: 5px 14px; font-size: 0.9rem; color: #f093fb; font-weight: 600;
-        }
-        .edu-links { margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
-        .edu-links a { color: #f093fb; font-size: 0.88rem; text-decoration: none; transition: opacity 0.2s; }
-        .edu-links a:hover { opacity: 0.75; text-decoration: underline; }
-        .edu-entry + .edu-entry {
-            margin-top: 22px; padding-top: 22px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .dissertation-card { grid-column: 1 / -1; }
-        .dissertation-text { color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-top: 12px; }
-
-        .quote-block {
-            grid-column: 1 / -1; text-align: center; max-width: 700px;
-            margin: 34px auto 0; padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-        }
-        .quote-text {
-            font-size: 1.25rem; font-style: italic; line-height: 1.55;
-            color: rgba(255,255,255,0.88);
-        }
-        .quote-attribution { margin-top: 12px; color: #f093fb; font-weight: 600; font-size: 0.9rem; }
-
-        /* Cards */
-        .card-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 22px; margin-top: 40px;
-        }
-        .card {
-            background: rgba(255,255,255,0.05); padding: 26px; border-radius: 16px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.4s ease; position: relative; overflow: hidden;
-        }
-        .card::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
-            transition: left 0.6s;
-        }
-        .card:hover::before { left: 100%; }
-        .card:hover {
-            background: rgba(255,255,255,0.08); transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(102,126,234,0.12);
-            border-color: rgba(102,126,234,0.22);
-        }
-        .card h3 { color: #8fa8f0; margin-bottom: 10px; font-size: 1.15rem; }
-        .card p, .card li { color: rgba(255,255,255,0.75); margin-bottom: 9px; font-size: 0.93rem; }
-        .card ul { padding-left: 17px; }
-        .card a { color: #f093fb; text-decoration: none; transition: opacity 0.2s; }
-        .card a:hover { opacity: 0.78; text-decoration: underline; }
-
-        /* Featured card */
-        .card.featured {
-            grid-column: 1 / -1;
-            border-color: rgba(102,126,234,0.3);
-            background: rgba(102,126,234,0.05);
-        }
-        .card.featured h3 { color: #667eea; font-size: 1.3rem; }
-        .featured-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea, #f093fb);
-            color: white; font-size: 0.68rem; font-weight: 700; padding: 3px 10px;
-            border-radius: 10px; text-transform: uppercase; letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-
-        /* Timeline */
-        .timeline { margin: 40px 0; position: relative; }
-        .timeline::before {
-            content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 2px;
-            background: linear-gradient(180deg, #667eea, #764ba2, #f093fb);
-        }
-        .timeline-item { margin-bottom: 34px; padding-left: 72px; position: relative; }
-        .timeline-item::before {
-            content: ''; position: absolute; left: 21px; top: 0;
-            width: 20px; height: 20px; border-radius: 50%;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border: 3px solid #0a0a0f; animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(102,126,234,0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(102,126,234,0); }
-            100% { box-shadow: 0 0 0 0 rgba(102,126,234,0); }
-        }
-        .timeline-content {
-            background: rgba(255,255,255,0.05); padding: 22px; border-radius: 14px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .timeline-content:hover {
-            background: rgba(255,255,255,0.08); transform: translateX(8px);
-            border-color: rgba(102,126,234,0.22);
-        }
-        .timeline-date { color: #f093fb; font-weight: 600; font-size: 0.82rem; margin-bottom: 5px; }
-        .timeline-title { color: #8fa8f0; font-size: 1.15rem; margin-bottom: 3px; font-weight: 600; }
-        .timeline-org { color: rgba(255,255,255,0.55); font-style: italic; margin-bottom: 10px; font-size: 0.88rem; }
-        .timeline-content p { color: rgba(255,255,255,0.73); font-size: 0.93rem; }
-
-        /* Skills */
-        .skills-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-            gap: 16px; margin-top: 30px;
-        }
-        .skill-category {
-            background: rgba(255,255,255,0.05); padding: 20px; border-radius: 14px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .skill-category:hover {
-            background: rgba(255,255,255,0.08); transform: translateY(-4px);
-            border-color: rgba(102,126,234,0.18);
-        }
-        .skill-category h4 { color: rgba(255,255,255,0.88); margin-bottom: 12px; font-size: 0.95rem; font-weight: 600; }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .skill-tag {
-            background: rgba(102,126,234,0.1); color: rgba(255,255,255,0.78);
-            padding: 4px 10px; border-radius: 14px; font-size: 0.8rem;
-            border: 1px solid rgba(102,126,234,0.18); transition: all 0.25s ease;
-        }
-        .skill-tag:hover { background: rgba(102,126,234,0.22); transform: translateY(-1px); }
-
-        /* Contact */
-        .contact-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 22px; margin-top: 40px;
-        }
-        .contact-item {
-            text-align: center; padding: 26px;
-            background: rgba(255,255,255,0.05); border-radius: 16px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .contact-item:hover {
-            background: rgba(255,255,255,0.08); transform: translateY(-7px);
-            box-shadow: 0 16px 32px rgba(102,126,234,0.12);
-        }
-        .contact-item h3 { color: #8fa8f0; margin-bottom: 10px; font-size: 1rem; }
-        .contact-item p { color: rgba(255,255,255,0.72); font-size: 0.93rem; }
-        .contact-item a { color: #f093fb; text-decoration: none; }
-        .contact-item a:hover { text-decoration: underline; }
-
-        /* Awards */
-        .awards-section-title {
-            text-align: center; margin: 52px 0 28px;
-            font-size: 1.5rem; color: rgba(255,255,255,0.82); font-weight: 600;
-        }
-        .awards-section-title span {
-            background: linear-gradient(135deg, #667eea, #f093fb);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-        }
-        .awards-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 18px;
-        }
-        .award-item {
-            background: rgba(255,255,255,0.05); padding: 20px; border-radius: 14px;
-            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease; position: relative;
-        }
-        .award-item::before {
-            content: '🏆'; position: absolute; top: 14px; right: 14px;
-            font-size: 1.2rem; opacity: 0.55;
-        }
-        .award-item:hover {
-            background: rgba(255,255,255,0.08); transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(102,126,234,0.12);
-        }
-        .award-title { color: #f093fb; font-weight: 600; margin-bottom: 6px; font-size: 0.97rem; padding-right: 28px; }
-        .award-org { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: 3px; }
-        .award-year { color: #667eea; font-weight: 500; font-size: 0.85rem; }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .typewriter-grid { grid-template-columns: 1fr; gap: 10px; }
-        }
-        @media (max-width: 768px) {
-            nav ul { gap: 3px; padding: 0 8px; }
-            nav a { padding: 7px 10px; font-size: 0.8rem; }
-            .name { font-size: 2.3rem; }
-            .profile-image { width: 165px; height: 165px; }
-            .section { padding: 85px 15px 40px; }
-            .card-grid, .skills-grid, .awards-grid { grid-template-columns: 1fr; }
-            .card.featured { grid-column: auto; }
-            .timeline-item { padding-left: 55px; }
-            .section-title { font-size: 2.1rem; }
-        }
-        @media (max-width: 480px) {
-            .name { font-size: 1.85rem; }
-            .social-links { gap: 12px; }
-            .social-link { width: 52px; height: 52px; font-size: 1.35rem; }
-            nav a { padding: 6px 8px; font-size: 0.75rem; }
-        }
-    </style>
+@media (max-width:640px){
+ .wrap{padding:0 20px}
+ .card{padding:32px 24px 60px}.card h1{font-size:38px}
+ h2,.series-head .t h2{font-size:32px}
+ .fd,.series-head .x{text-align:left;flex:1 1 100%}
+ .fl{flex:1 1 100%}
+ .hero{gap:36px;padding-top:44px;padding-bottom:56px}
+ .reg td:last-child,.reg th:last-child{white-space:normal}
+ .reg td{padding-right:8px}
+}
+</style>
 </head>
 <body>
-    <div class="background">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-    </div>
 
-    <nav>
-        <ul>
-            <li><a href="#home" class="nav-link active">Home</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#publications" class="nav-link">Publications</a></li>
-            <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#skills" class="nav-link">Skills</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+<nav aria-label="Sections">
+<div class="wrap">
+<a class="tab" href="#home" aria-current="true">Home</a>
+<a class="tab" href="#about">About</a>
+<a class="tab" href="#projects">Projects</a>
+<a class="tab" href="#publications">Publications</a>
+<a class="tab" href="#experience">Experience</a>
+<a class="tab" href="#skills">Skills</a>
+<a class="tab" href="#contact">Contact</a>
+</div>
+</nav>
 
-    <!-- HOME -->
-    <section id="home" class="section">
-        <video class="home-video-bg" id="heroScrubVideo" muted playsinline preload="auto">
-            <source src="assets/hero-library-scrub.mp4" type="video/mp4">
-        </video>
-        <div class="home-video-overlay"></div>
-        <div class="profile-image">
-            <img src="photo.jpg" alt="Oluseyi Noah Adebanjo">
-        </div>
-        <h1 class="name">Oluseyi Noah Adebanjo</h1>
-        <p class="title">Childhood Historian & Digital Archivist</p>
-        <p class="slogan">Safe Children. Safe Society.</p>
+<main>
+<section id="home">
+<div class="wrap hero">
+<div style="flex:1 1 520px;min-width:0">
+<div class="card">
+<div class="redline"></div>
+<div class="mono" style="font-size:13px;color:#5A4F40;display:flex;justify-content:space-between;gap:16px"><span>Call no. ADE 2025</span><span>Personal papers</span></div>
+<h1>Adebanjo, Oluseyi Noah</h1>
+<p>Childhood historian &amp; digital archivist.</p>
+<p style="font-weight:700;color:#7E2A1F">Safe Children. Safe Society.</p>
+<div class="hole"></div>
+</div>
+</div>
+<figure class="photo" style="margin:0">
+<img src="photo.jpg" alt="Portrait of Oluseyi Noah Adebanjo">
+<figcaption>Fig. 1. The archivist.</figcaption>
+</figure>
+</div>
+<div class="wrap">
+<div class="eyebrow">Accessioned honors</div>
+<div class="stamps">
+<div class="stamp">David Gracy II SSA Scholarship<br>2025</div>
+<div class="stamp">Code4Lib Diversity Scholar<br>2025</div>
+<div class="stamp">Fred C. Williams Scholarship<br>2025</div>
+<div class="stamp">Little Rock Nine Scholarship<br>2024/25</div>
+<div class="stamp">TOS-Con Active Mind Scholar</div>
+</div>
+</div>
+</section>
 
-        <div class="typewriter-grid">
-            <div class="typewriter-card">
-                <div class="typewriter-label">Interested in</div>
-                <div class="typewriter">
-                    <span class="typewriter-text" id="interested-text"></span>
-                    <span class="cursor">&nbsp;</span>
-                </div>
-            </div>
-            <div class="typewriter-card">
-                <div class="typewriter-label">Specialized in</div>
-                <div class="typewriter">
-                    <span class="typewriter-text" id="skills-text"></span>
-                    <span class="cursor">&nbsp;</span>
-                </div>
-            </div>
-            <div class="typewriter-card">
-                <div class="typewriter-label">Recently recognized for</div>
-                <div class="typewriter">
-                    <span class="typewriter-text" id="awards-text"></span>
-                    <span class="cursor">&nbsp;</span>
-                </div>
-            </div>
-        </div>
+<section id="about" class="aid">
+<div class="wrap">
+<div class="eyebrow">Finding aid</div>
+<h2>Papers of Oluseyi Noah Adebanjo</h2>
+<div class="lede" style="margin-top:28px">
+<p class="field">Scope and content</p>
+<p style="margin:0 0 14px">Research is my calling. I am deeply passionate about Childhood History and digital humanities, dedicated to making a meaningful impact in this field.</p>
+<p style="margin:0 0 14px">I always look for ways to combine my love for technology with my passion for research, preserving and making accessible underrepresented historical narratives, particularly focusing on children's experiences and family histories.</p>
+<p style="margin:0">My work bridges history, archival science, and public history, preserving hidden stories through digital tools and interdisciplinary methods.</p>
+</div>
 
-        <div class="awards-strip">
-            <div class="award-badge"><span>🏆</span>David Gracy II SSA Scholarship 2025</div>
-            <div class="award-badge"><span>🏆</span>Code4Lib Diversity Scholar 2025</div>
-            <div class="award-badge"><span>🏆</span>Fred C. Williams Scholarship 2025</div>
-            <div class="award-badge"><span>🏆</span>Little Rock Nine Scholarship 2024/25</div>
-            <div class="award-badge"><span>🏆</span>TOS-Con Active Mind Scholar</div>
-        </div>
+<div class="cols">
+<div>
+<h3>Education</h3>
+<div class="edu">
+<h4>Ph.D. Student, History</h4>
+<div class="meta">University of Houston</div>
+<p>Advisor: <a href="https://www.leandrazarnow.com/">Leandra Zarnow</a></p>
+<p>Major Field: U.S. History (20th Century), with a specific focus on children's experiences during this period</p>
+<p>Minor Field: Public History and Legal History/Law and Policy</p>
+</div>
+<div class="edu">
+<h4>Master of Public History</h4>
+<div class="meta">University of Arkansas at Little Rock. Conferred December 2025. GPA 3.9 / 4.0</div>
+<p>"Preserving the Untold Stories: Leveraging Emerging Technologies (AI and ML) for Archiving Hidden Histories of Children and Families Impacted by the Little Rock School Integration"</p>
+<p><a href="https://www.lr9childrenandfamilies.com/">Thesis website</a> &middot; <a href="https://drive.google.com/file/d/15nnI-04ar_Maeafkg6coxEgVicbnTJgh/view?usp=sharing">Read thesis (PDF)</a></p>
+</div>
+</div>
+<div>
+<h3>Dissertation research</h3>
+<p style="margin:0 0 28px">I am working on a dissertation that examines how children have exercised their agency in a system that is designed to suppress it. I will be looking at how American law has constructed children as a legal and constitutional category across the twentieth century, tracing how three competing frameworks (the child as parental property, as ward of the state, and as independent rights-bearer) have shaped the social and cultural identity of children in America. This research project is grounded in American legal history from approximately 1920 to late 20th century.</p>
+<p class="field">Subject headings</p>
+<ul class="terms">
+<li>History of Childhood and Youth</li>
+<li>Constitutional and Legal History</li>
+<li>Digital Humanities</li>
+<li>Public History</li>
+</ul>
+</div>
+</div>
+<blockquote class="epigraph" style="margin-left:0;margin-right:0">
+&ldquo;There can be no keener revelation of a society's soul than the way in which it treats its children.&rdquo;
+<cite>Nelson Mandela</cite>
+</blockquote>
+</div>
+</section>
 
-        <div class="social-links">
-            <a href="mailto:onadebanjo@ualr.edu" class="social-link" title="Email">✉</a>
-            <a href="https://www.linkedin.com/in/oluseyi-noah-adebanjo/" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer">💼</a>
-            <a href="https://github.com/Noah-Banjo" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">🔗</a>
-            <a href="https://orcid.org/0009-0002-6367-5999" class="social-link" title="ORCID" target="_blank" rel="noopener noreferrer">🎓</a>
-        </div>
-    </section>
+<section id="projects" class="aid">
+<div class="wrap">
+<div class="series-head">
+<div class="s">Series I</div>
+<div class="t"><div class="eyebrow">Research &amp; digital initiatives</div><h2>Projects</h2></div>
+<div class="x">Box 1<br>Folders 1 to 6</div>
+</div>
+<div class="folder"><div class="fl">Folder 1</div><div class="fb"><h3>ArchivAI Revolution</h3><p>Revolutionary framework integrating blockchain technology and artificial intelligence for digital archiving and preservation. Combines blockchain verification with AI-powered metadata extraction. Presented at the Society of American Archivists (2024) and IPRES International Conference (2025).</p><p class="sub">Technologies: Python, Flask, MongoDB, Blockchain, AI/ML</p><a class="go" href="https://github.com/Noah-Banjo/ArchivAI">View on GitHub &rarr;</a></div></div>
+<div class="folder"><div class="fl">Folder 2</div><div class="fb"><h3>Little Rock School Bot</h3><p>Interactive chatbot exploring Little Rock's educational heritage through Central and Dunbar High Schools. Provides historical narratives and visual content with archival resources.</p><a class="go" href="https://lr-schoolbot-j8jjpn6y9fgq2g7yhqt3wr.streamlit.app/">Try the bot &rarr;</a></div></div>
+<div class="folder"><div class="fl">Folder 3</div><div class="fb"><h3>Digital Archives Assistant</h3><p>Demo application testing the feasibility of using Artificial Intelligence in archival and library fields. Explores AI automation for archival processes.</p><a class="go" href="https://digital-archives-assistant-n5gqdumnvytxa5rkvbiuhu.streamlit.app/">View demo &rarr;</a></div></div>
+<div class="folder"><div class="fl">Folder 4</div><div class="fb"><h3>Hugh Baskin Patterson Digital Exhibit</h3><p>Comprehensive character collection web exhibit using CAHC materials, showcasing research and digital storytelling skills in public history.</p><a class="go" href="https://ualrexhibits.org/characters/hugh-patterson/">View exhibit &rarr;</a></div></div>
+<div class="folder"><div class="fl">Folder 5</div><div class="fb"><h3>Silent Witnesses Research</h3><p>Investigating the role of Nigerian newspapers in missing children cases (1960&ndash;2000). Uncovering historical patterns and media representation of childhood vulnerabilities.</p><p class="sub">Focus: Children's History, Media Analysis on hidden stories</p></div></div>
+<div class="folder"><div class="fl">Folder 6</div><div class="fb"><h3>PhilBot: AI-Powered Digital Troubadour</h3><p>Multimedia AI chatbot integrating audio, text, and video to engage users with folk singer Phil Ochs' legacy.</p><p class="sub">Status: In development</p></div></div>
+</div>
+</section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-        <h1 class="section-title">About</h1>
-        <p class="section-subtitle">Who I am & where I come from</p>
-        <div class="about-grid">
-            <div class="about-bio">
-                <p>Research is my calling. I am deeply passionate about Childhood History and digital humanities, dedicated to making a meaningful impact in this field.</p>
-                <p>I always look for ways to combine my love for technology with my passion for research — preserving and making accessible underrepresented historical narratives, particularly focusing on children's experiences and family histories.</p>
-                <p>My work bridges history, archival science, and public history, preserving hidden stories through digital tools and interdisciplinary methods.</p>
-            </div>
-            <div class="education-card">
-                <div class="edu-label">Education</div>
+<section id="publications" class="aid">
+<div class="wrap">
+<div class="series-head">
+<div class="s">Series II</div>
+<div class="t"><div class="eyebrow">Scholarly output &amp; public writing</div><h2>Publications &amp; presentations</h2></div>
+<div class="x">Box 2<br>Folders 1 to 11</div>
+</div>
 
-                <div class="edu-entry">
-                    <div class="edu-degree">Ph.D. Student, History</div>
-                    <div class="edu-school">University of Houston</div>
-                    <div class="edu-detail">Advisor: <a href="https://www.leandrazarnow.com/" target="_blank" rel="noopener noreferrer">Leandra Zarnow</a></div>
-                    <div class="edu-detail">Major Field: U.S. History (20th Century), with a specific focus on children's experiences during this period</div>
-                    <div class="edu-detail">Minor Field: Public History and Legal History/Law and Policy</div>
-                </div>
+<div class="group">Conference presentations</div>
+<div class="folder"><div class="fl">Folder 1</div><div class="fb"><h3>ArchivAI Revolution: Blockchain, AI and ML for Digital Preservation</h3><p class="sub">Society of American Archivists, Chicago</p></div><div class="fd">2024</div></div>
+<div class="folder"><div class="fl">Folder 2</div><div class="fb"><h3>ArchivAI Revolution: Pioneering the fusion of Blockchain, AI and ML for Digital Preservation</h3><p class="sub">IPRES International Conference</p><a class="go" href="https://phaidra.univie.ac.at/detail/o:2199475">Read article &rarr;</a></div><div class="fd">2025</div></div>
 
-                <div class="edu-entry">
-                    <div class="edu-degree">Master of Public History</div>
-                    <div class="edu-school">University of Arkansas at Little Rock</div>
-                    <div class="edu-detail">Conferred: December 2025</div>
-                    <div class="edu-detail" style="margin-top: 10px;"><em>"Preserving the Untold Stories: Leveraging Emerging Technologies (AI and ML) for Archiving Hidden Histories of Children and Families Impacted by the Little Rock School Integration"</em></div>
-                    <div class="edu-gpa">GPA: 3.9 / 4.0</div>
-                    <div class="edu-links">
-                        <a href="https://www.lr9childrenandfamilies.com/" target="_blank" rel="noopener noreferrer">🌐 Thesis Website</a>
-                        <a href="https://drive.google.com/file/d/15nnI-04ar_Maeafkg6coxEgVicbnTJgh/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 Read Thesis (PDF)</a>
-                    </div>
-                </div>
-            </div>
+<div class="group">Academic publications</div>
+<div class="folder"><div class="fl">Folder 3</div><div class="fb"><h3>The Interdisciplinary Archivist in the Era of Generative AI</h3><p class="sub">SAA Archival Outlook</p><a class="go" href="https://mydigitalpublication.com/publication/?i=847458&amp;p=6&amp;view=issueViewer">Read &rarr;</a></div><div class="fd">2025</div></div>
+<div class="folder"><div class="fl">Folder 4</div><div class="fb"><h3>Between Childhood and Conflict: The Vietnamese Refugee Child Experience in Arkansas</h3><p class="sub">Digital Childhoods, SHCY</p><a class="go" href="https://shcydigitalchildhoods.org/dir/between-childhood-and-conflict/">Read &rarr;</a></div><div class="fd">2025</div></div>
+<div class="folder"><div class="fl">Folder 5</div><div class="fb"><h3>Child Labor in Arkansas</h3><p class="sub">Encyclopedia of Arkansas</p><a class="go" href="https://encyclopediaofarkansas.net/entries/child-labor-4785/">Read &rarr;</a></div></div>
 
-            <div class="education-card dissertation-card">
-                <div class="edu-label">Dissertation Research</div>
-                <p class="dissertation-text">I am working on a dissertation that examines how children have exercised their agency in a system that is designed to suppress it. I will be looking at how American law has constructed children as a legal and constitutional category across the twentieth century, tracing how three competing frameworks &mdash; the child as parental property, as ward of the state, and as independent rights-bearer &mdash; have shaped the social and cultural identity of children in America. This research project is grounded in American legal history from approximately 1920 to late 20th century.</p>
-                <div class="edu-label" style="margin-top: 22px;">Research Interests</div>
-                <div class="skill-tags">
-                    <span class="skill-tag">History of Childhood and Youth</span>
-                    <span class="skill-tag">Constitutional and Legal History</span>
-                    <span class="skill-tag">Digital Humanities</span>
-                    <span class="skill-tag">Public History</span>
-                </div>
-            </div>
-        </div>
+<div class="group">Essays &amp; commentary</div>
+<div class="folder"><div class="fl">Folder 6</div><div class="fb"><h3>Liberty and Pandemics: A Libertarian Approach to the COVID-19 Situation</h3><p class="sub">Nigeopolis</p><a class="go" href="https://medium.com/the-resilient-and-cynical-nigerian/liberty-and-pandemics-a-libertarian-approach-to-the-global-covid-19-situation-92d7ade6529f">Read &rarr;</a></div><div class="fd">2020</div></div>
+<div class="folder"><div class="fl">Folder 7</div><div class="fb"><h3>The Nigerian Problem: A Compromise of Life, a Compromise with Life and a Compromise for Life</h3><p class="sub">Nigeopolis</p><a class="go" href="https://medium.com/the-resilient-and-cynical-nigerian/the-nigerian-problem-a-compromise-of-life-a-compromise-with-life-and-a-compromise-for-life-59ef04183c58">Read &rarr;</a></div><div class="fd">2020</div></div>
 
-        <div class="quote-block">
-            <p class="quote-text">&ldquo;There can be no keener revelation of a society's soul than the way in which it treats its children.&rdquo;</p>
-            <p class="quote-attribution">— Nelson Mandela</p>
-        </div>
-    </section>
+<div class="group">Book reviews</div>
+<div class="folder"><div class="fl">Folder 8</div><div class="fb"><h3>The Bonds of Kinship in Dahomey</h3><p class="sub">Journal of the History of Childhood and Youth (JHCY)</p><a class="go" href="https://docs.google.com/document/d/1RxsgKJGNQD3ODhee5HK0QK-H3GmaMB7iQjOz5JqC2qk/edit?usp=sharing">Read review &rarr;</a></div></div>
+<div class="folder"><div class="fl">Folder 9</div><div class="fb"><h3>African History: A Very Short Introduction</h3><p class="sub">by Richard Rathbone &amp; John Parker (2019)</p><a class="go" href="https://drive.google.com/file/d/1T7tBPWkkjvwt1sbyqHObcWBWr9VJaXTU/view">Read review &rarr;</a></div></div>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-        <h1 class="section-title">Projects</h1>
-        <p class="section-subtitle">Research & Digital Initiatives</p>
-        <div class="card-grid">
-            <div class="card featured">
-                <div class="featured-badge">Featured</div>
-                <h3>ArchivAI Revolution</h3>
-                <p>Revolutionary framework integrating blockchain technology and artificial intelligence for digital archiving and preservation. Combines blockchain verification with AI-powered metadata extraction — presented at the Society of American Archivists (2024) and IPRES International Conference (2025).</p>
-                <p><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> Python, Flask, MongoDB, Blockchain, AI/ML</p>
-                <p><a href="https://github.com/Noah-Banjo/ArchivAI" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
-            </div>
+<div class="group">Digital exhibits &amp; research</div>
+<div class="folder"><div class="fl">Folder 10</div><div class="fb"><h3>Hugh Baskin Patterson</h3><p class="sub">Center for Arkansas History and Culture</p><a class="go" href="https://ualrexhibits.org/characters/hugh-patterson/">View exhibit &rarr;</a></div><div class="fd">2025</div></div>
+<div class="folder"><div class="fl">Folder 11</div><div class="fb"><h3>Thesis research: "Preserving the Untold Stories..."</h3><p class="sub">Thesis defended</p><a class="go" href="https://www.lr9childrenandfamilies.com/">Visit website &rarr;</a> &nbsp; <a class="go" href="https://drive.google.com/file/d/15nnI-04ar_Maeafkg6coxEgVicbnTJgh/view?usp=sharing">Read thesis (PDF) &rarr;</a></div></div>
+</div>
+</section>
 
-            <div class="card">
-                <h3>Little Rock School Bot</h3>
-                <p>Interactive chatbot exploring Little Rock's educational heritage through Central and Dunbar High Schools. Provides historical narratives and visual content with archival resources.</p>
-                <p><a href="https://lr-schoolbot-j8jjpn6y9fgq2g7yhqt3wr.streamlit.app/" target="_blank" rel="noopener noreferrer">Try the Bot →</a></p>
-            </div>
+<section id="experience" class="aid">
+<div class="wrap">
+<div class="series-head">
+<div class="s">Series III</div>
+<div class="t"><div class="eyebrow">Professional &amp; research roles</div><h2>Experience</h2></div>
+<div class="x">Box 3<br>Folders 1 to 6</div>
+</div>
+<div class="folder"><div class="fl">Folder 1</div><div class="fb"><h3>Digital Collections Intern</h3><p class="sub">Rock and Roll Hall of Fame</p><p>Implementing AI-powered metadata enhancement solutions and managing cross-platform database integration for one of the world's premier music archives.</p></div><div class="fd">May to Aug 2025</div></div>
+<div class="folder"><div class="fl">Folder 2</div><div class="fb"><h3>Inaugural Editorial Fellow</h3><p class="sub">Sharing Stories from 1977, University of Houston</p><p>Selected as one of twelve graduate fellows nationwide to contribute to a digital public history project on the 1977 National Women's Conference.</p></div><div class="fd">May 2025 to June 2026</div></div>
+<div class="folder"><div class="fl">Folder 3</div><div class="fb"><h3>Fellow</h3><p class="sub">William J. Clinton Presidential Library and Museum</p><p>Processed presidential records for FOIA requests, managed electronic records, created metadata, and assisted with digitization projects. Specialized in textual processing, research room operations, and audiovisual archives.</p></div><div class="fd">Jan to May 2025</div></div>
+<div class="folder"><div class="fl">Folder 4</div><div class="fb"><h3>Graduate Assistant</h3><p class="sub">Center for Arkansas History and Culture</p><p>Developed web exhibits, processed archival collections including Pfeifer Family Papers and Winthrop Rockefeller Institute Collection, assisted patrons with research, and participated in Digital Archiving Working Group (DAWG) meetings.</p></div><div class="fd">Jan 2024 to present</div></div>
+<div class="folder"><div class="fl">Folder 5</div><div class="fb"><h3>Research Assistant / Report Writer</h3><p class="sub">The Phoenix Learning and Developmental Academy</p><p>Conducted mixed-methods research, designed surveys, and analyzed agricultural value chain data. Led data collation for School Agricultural Program, boosting team fieldwork output by 85%.</p></div><div class="fd">Sept 2019 to 2020</div></div>
+<div class="folder"><div class="fl">Folder 6</div><div class="fb"><h3>Student Help / Researcher</h3><p class="sub">Lagos State Record and Archives Bureau (LASRAB)</p><p>Gained foundational experience in archival practices and records management in a governmental archival institution.</p></div><div class="fd">Jan 2017 to Dec 2021</div></div>
+</div>
+</section>
 
-            <div class="card">
-                <h3>Digital Archives Assistant</h3>
-                <p>Demo application testing the feasibility of using Artificial Intelligence in archival and library fields. Explores AI automation for archival processes.</p>
-                <p><a href="https://digital-archives-assistant-n5gqdumnvytxa5rkvbiuhu.streamlit.app/" target="_blank" rel="noopener noreferrer">View Demo →</a></p>
-            </div>
+<section id="skills" class="aid">
+<div class="wrap">
+<div class="series-head">
+<div class="s">Series IV</div>
+<div class="t"><div class="eyebrow">Tools, systems &amp; expertise</div><h2>Skills &amp; software</h2></div>
+<div class="x">Box 4<br>Folders 1 to 10</div>
+</div>
+<div class="folder"><div class="fl">Folder 1</div><div class="fb"><h4>Archival &amp; Library Systems</h4><ul class="chips"><li>ArchivesSpace</li><li>CONTENTdm</li><li>Preservica</li><li>Omeka</li><li>Dublin Core</li><li>MODS/METS</li><li>EAD</li><li>MARC Records</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 2</div><div class="fb"><h4>Digital Preservation &amp; Web Archiving</h4><ul class="chips"><li>Webrecorder</li><li>Wayback Machine</li><li>FRED &amp; Bit Curator</li><li>FOIA Processing</li><li>Electronic Records</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 3</div><div class="fb"><h4>Project Management</h4><ul class="chips"><li>Asana</li><li>Monday.com</li><li>Confluence</li><li>Slack</li><li>Microsoft Teams</li><li>Google Workspace</li><li>Microsoft Office</li><li>Zoom</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 4</div><div class="fb"><h4>Digital Asset Management &amp; Databases</h4><ul class="chips"><li>OrangeDAM</li><li>MongoDB</li><li>AWS S3</li><li>Microsoft Access</li><li>Excel</li><li>Google Sheets</li><li>FileMaker Pro</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 5</div><div class="fb"><h4>Web Development &amp; CMS</h4><ul class="chips"><li>WordPress</li><li>GitHub Pages</li><li>HTML/CSS</li><li>Google Sites</li><li>Digital Exhibits</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 6</div><div class="fb"><h4>Programming &amp; Development</h4><ul class="chips"><li>Python</li><li>JavaScript</li><li>Flask</li><li>Git/GitHub</li><li>JSON</li><li>APIs</li><li>Command Line</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 7</div><div class="fb"><h4>AI &amp; Machine Learning</h4><ul class="chips"><li>NLTK</li><li>OpenAI API</li><li>Streamlit</li><li>Google Colab</li><li>Pandas</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 8</div><div class="fb"><h4>Research &amp; Documentation</h4><ul class="chips"><li>Zotero</li><li>Google Scholar</li><li>JSTOR</li><li>ProQuest</li><li>Ancestry.com</li><li>FamilySearch</li><li>Historical Research</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 9</div><div class="fb"><h4>Media &amp; Digital Creation</h4><ul class="chips"><li>Canva</li><li>Adobe Bridge</li><li>Photoshop</li><li>HandBrake</li><li>Audacity</li></ul></div></div>
+<div class="folder"><div class="fl">Folder 10</div><div class="fb"><h4>Specialized Archival Processes</h4><ul class="chips"><li>Archival Processing</li><li>Metadata Creation</li><li>Finding Aids</li><li>Microfilm</li><li>A/V Digitization</li><li>Records Management</li><li>Patron Research Support</li><li>Preservation Planning</li></ul></div></div>
 
-            <div class="card">
-                <h3>Hugh Baskin Patterson Digital Exhibit</h3>
-                <p>Comprehensive character collection web exhibit using CAHC materials, showcasing research and digital storytelling skills in public history.</p>
-                <p><a href="https://ualrexhibits.org/characters/hugh-patterson/" target="_blank" rel="noopener noreferrer">View Exhibit →</a></p>
-            </div>
+</div>
+</section>
 
-            <div class="card">
-                <h3>Silent Witnesses Research</h3>
-                <p>Investigating the role of Nigerian newspapers in missing children cases (1960–2000). Uncovering historical patterns and media representation of childhood vulnerabilities.</p>
-                <p><strong style="color: rgba(255,255,255,0.6);">Focus:</strong> Children's History, Media Analysis on hidden stories</p>
-            </div>
+<section id="contact" class="aid last">
+<div class="wrap slipwrap">
+<div>
+<div class="eyebrow">Reading room</div>
+<h2>Request this collection</h2>
+<p style="max-width:420px;margin:18px 0 0">Write to start a conversation about research, collaboration or a speaking invitation.</p>
+<a class="btn" href="mailto:onadebanjo@ualr.edu">Send a message</a>
+</div>
+<div class="slip">
+<div class="h">CALL SLIP</div>
+<dl>
+<dt>Email</dt><dd><a href="mailto:onadebanjo@ualr.edu">onadebanjo@ualr.edu</a></dd>
+<dt>Location</dt><dd>Little Rock, AR</dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/oluseyi-noah-adebanjo/">oluseyi-noah-adebanjo</a></dd>
+<dt>ORCID</dt><dd><a href="https://orcid.org/0009-0002-6367-5999">0009-0002-6367-5999</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/Noah-Banjo">Noah-Banjo</a></dd>
+</dl>
+</div>
+</div>
+<div class="wrap" style="padding-bottom:72px">
+<div class="eyebrow">Register of awards</div>
+<h2 style="font-size:32px">Awards &amp; recognition</h2>
+<table class="reg">
+<thead><tr><th scope="col">Award</th><th scope="col">Awarded by</th><th scope="col">Year</th></tr></thead>
+<tbody>
+<tr><td>David Gracy II Society of Southwest Archivists Scholarship</td><td>Society of Southwest Archivists</td><td>2025</td></tr>
+<tr><td>Code4Libraries Diversity Scholarship</td><td>Code4Lib Community</td><td>2025</td></tr>
+<tr><td>Fred C. Williams Public History Scholarship</td><td>University of Arkansas at Little Rock</td><td>2025</td></tr>
+<tr><td>Little Rock Nine Scholarship</td><td>University of Arkansas at Little Rock</td><td>2024, 2025</td></tr>
+<tr><td>Objective Standard Institute Active Mind Scholarships</td><td>TOS-Con Liberty Conference</td><td>2019, 2020, 2024</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
 
-            <div class="card">
-                <h3>PhilBot: AI-Powered Digital Troubadour</h3>
-                <p>Multimedia AI chatbot integrating audio, text, and video to engage users with folk singer Phil Ochs' legacy.</p>
-                <p><strong style="color: rgba(255,255,255,0.6);">Status:</strong> In Development</p>
-            </div>
-        </div>
-    </section>
+<footer>Papers of Oluseyi Noah Adebanjo. Safe Children. Safe Society.</footer>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications" class="section">
-        <h1 class="section-title">Publications & Presentations</h1>
-        <p class="section-subtitle">Scholarly Output & Public Writing</p>
-        <div class="card-grid">
-            <div class="card">
-                <h3>Conference Presentations</h3>
-                <ul>
-                    <li><strong>ArchivAI Revolution: Blockchain, AI and ML for Digital Preservation</strong> — Society of American Archivists, Chicago (2024)</li>
-                    <li><strong>ArchivAI Revolution: Pioneering the fusion of Blockchain, AI and ML for Digital Preservation</strong> — IPRES International Conference (2025) | <a href="https://phaidra.univie.ac.at/detail/o:2199475" target="_blank" rel="noopener noreferrer">Read Article →</a></li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h3>Academic Publications</h3>
-                <ul>
-                    <li><strong>The Interdisciplinary Archivist in the Era of Generative AI</strong> — SAA Archival Outlook (2025) | <a href="https://mydigitalpublication.com/publication/?i=847458&p=6&view=issueViewer" target="_blank" rel="noopener noreferrer">Read →</a></li>
-                    <li><strong>Between Childhood and Conflict: The Vietnamese Refugee Child Experience in Arkansas</strong> — Digital Childhoods, SHCY (2025) | <a href="https://shcydigitalchildhoods.org/dir/between-childhood-and-conflict/" target="_blank" rel="noopener noreferrer">Read →</a></li>
-                    <li><strong>Child Labor in Arkansas</strong> — Encyclopedia of Arkansas | <a href="https://encyclopediaofarkansas.net/entries/child-labor-4785/" target="_blank" rel="noopener noreferrer">Read →</a></li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h3>Essays & Commentary</h3>
-                <ul>
-                    <li><strong>Liberty and Pandemics: A Libertarian Approach to the COVID-19 Situation</strong> — Nigeopolis (2020) | <a href="https://medium.com/the-resilient-and-cynical-nigerian/liberty-and-pandemics-a-libertarian-approach-to-the-global-covid-19-situation-92d7ade6529f" target="_blank" rel="noopener noreferrer">Read →</a></li>
-                    <li><strong>The Nigerian Problem: A Compromise of Life, a Compromise with Life and a Compromise for Life</strong> — Nigeopolis (2020) | <a href="https://medium.com/the-resilient-and-cynical-nigerian/the-nigerian-problem-a-compromise-of-life-a-compromise-with-life-and-a-compromise-for-life-59ef04183c58" target="_blank" rel="noopener noreferrer">Read →</a></li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h3>Book Reviews</h3>
-                <ul>
-                    <li><strong>The Bonds of Kinship in Dahomey</strong> — Journal of the History of Childhood and Youth (JHCY) | <a href="https://docs.google.com/document/d/1RxsgKJGNQD3ODhee5HK0QK-H3GmaMB7iQjOz5JqC2qk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Read Review →</a></li>
-                    <li><strong>African History: A Very Short Introduction</strong> by Richard Rathbone & John Parker (2019) | <a href="https://drive.google.com/file/d/1T7tBPWkkjvwt1sbyqHObcWBWr9VJaXTU/view" target="_blank" rel="noopener noreferrer">Read Review →</a></li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h3>Digital Exhibits & Research</h3>
-                <ul>
-                    <li><strong>Hugh Baskin Patterson</strong> — Center for Arkansas History and Culture (2025) | <a href="https://ualrexhibits.org/characters/hugh-patterson/" target="_blank" rel="noopener noreferrer">View Exhibit →</a></li>
-                    <li><strong>Thesis Research:</strong> "Preserving the Untold Stories..." (Thesis Defended) | <a href="https://www.lr9childrenandfamilies.com/" target="_blank" rel="noopener noreferrer">Visit Website →</a> | <a href="https://drive.google.com/file/d/15nnI-04ar_Maeafkg6coxEgVicbnTJgh/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 Read Thesis (PDF) →</a></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-        <h1 class="section-title">Experience</h1>
-        <p class="section-subtitle">Professional & Research Roles</p>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="timeline-date">May 2025 – August 2025</div>
-                    <div class="timeline-title">Digital Collections Intern</div>
-                    <div class="timeline-org">Rock and Roll Hall of Fame</div>
-                    <p>Implementing AI-powered metadata enhancement solutions and managing cross-platform database integration for one of the world's premier music archives.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="timeline-date">May 2025 – June 2026</div>
-                    <div class="timeline-title">Inaugural Editorial Fellow</div>
-                    <div class="timeline-org">Sharing Stories from 1977, University of Houston</div>
-                    <p>Selected as one of twelve graduate fellows nationwide to contribute to a digital public history project on the 1977 National Women's Conference.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="timeline-date">January 2025 – May 2025</div>
-                    <div class="timeline-title">Fellow</div>
-                    <div class="timeline-org">William J. Clinton Presidential Library and Museum</div>
-                    <p>Processed presidential records for FOIA requests, managed electronic records, created metadata, and assisted with digitization projects. Specialized in textual processing, research room operations, and audiovisual archives.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="timeline-date">January 2024 – Present</div>
-                    <div class="timeline-title">Graduate Assistant</div>
-                    <div class="timeline-org">Center for Arkansas History and Culture</div>
-                    <p>Developed web exhibits, processed archival collections including Pfeifer Family Papers and Winthrop Rockefeller Institute Collection, assisted patrons with research, and participated in Digital Archiving Working Group (DAWG) meetings.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="timeline-date">September 2019 – 2020</div>
-                    <div class="timeline-title">Research Assistant / Report Writer</div>
-                    <div class="timeline-org">The Phoenix Learning and Developmental Academy</div>
-                    <p>Conducted mixed-methods research, designed surveys, and analyzed agricultural value chain data. Led data collation for School Agricultural Program, boosting team fieldwork output by 85%.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="timeline-date">January 2017 – December 2021</div>
-                    <div class="timeline-title">Student Help / Researcher</div>
-                    <div class="timeline-org">Lagos State Record and Archives Bureau (LASRAB)</div>
-                    <p>Gained foundational experience in archival practices and records management in a governmental archival institution.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-        <h1 class="section-title">Skills & Software</h1>
-        <p class="section-subtitle">Tools, Systems & Expertise</p>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h4>Archival & Library Systems</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">ArchivesSpace</span>
-                    <span class="skill-tag">CONTENTdm</span>
-                    <span class="skill-tag">Preservica</span>
-                    <span class="skill-tag">Omeka</span>
-                    <span class="skill-tag">Dublin Core</span>
-                    <span class="skill-tag">MODS/METS</span>
-                    <span class="skill-tag">EAD</span>
-                    <span class="skill-tag">MARC Records</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Digital Preservation & Web Archiving</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Webrecorder</span>
-                    <span class="skill-tag">Wayback Machine</span>
-                    <span class="skill-tag">FRED & Bit Curator</span>
-                    <span class="skill-tag">FOIA Processing</span>
-                    <span class="skill-tag">Electronic Records</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Project Management</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Asana</span>
-                    <span class="skill-tag">Monday.com</span>
-                    <span class="skill-tag">Confluence</span>
-                    <span class="skill-tag">Slack</span>
-                    <span class="skill-tag">Microsoft Teams</span>
-                    <span class="skill-tag">Google Workspace</span>
-                    <span class="skill-tag">Microsoft Office</span>
-                    <span class="skill-tag">Zoom</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Digital Asset Management & Databases</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">OrangeDAM</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">AWS S3</span>
-                    <span class="skill-tag">Microsoft Access</span>
-                    <span class="skill-tag">Excel</span>
-                    <span class="skill-tag">Google Sheets</span>
-                    <span class="skill-tag">FileMaker Pro</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Web Development & CMS</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">WordPress</span>
-                    <span class="skill-tag">GitHub Pages</span>
-                    <span class="skill-tag">HTML/CSS</span>
-                    <span class="skill-tag">Google Sites</span>
-                    <span class="skill-tag">Digital Exhibits</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Programming & Development</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Flask</span>
-                    <span class="skill-tag">Git/GitHub</span>
-                    <span class="skill-tag">JSON</span>
-                    <span class="skill-tag">APIs</span>
-                    <span class="skill-tag">Command Line</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>AI & Machine Learning</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">NLTK</span>
-                    <span class="skill-tag">OpenAI API</span>
-                    <span class="skill-tag">Streamlit</span>
-                    <span class="skill-tag">Google Colab</span>
-                    <span class="skill-tag">Pandas</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Research & Documentation</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Zotero</span>
-                    <span class="skill-tag">Google Scholar</span>
-                    <span class="skill-tag">JSTOR</span>
-                    <span class="skill-tag">ProQuest</span>
-                    <span class="skill-tag">Ancestry.com</span>
-                    <span class="skill-tag">FamilySearch</span>
-                    <span class="skill-tag">Historical Research</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Media & Digital Creation</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Canva</span>
-                    <span class="skill-tag">Adobe Bridge</span>
-                    <span class="skill-tag">Photoshop</span>
-                    <span class="skill-tag">HandBrake</span>
-                    <span class="skill-tag">Audacity</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Specialized Archival Processes</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Archival Processing</span>
-                    <span class="skill-tag">Metadata Creation</span>
-                    <span class="skill-tag">Finding Aids</span>
-                    <span class="skill-tag">Microfilm</span>
-                    <span class="skill-tag">A/V Digitization</span>
-                    <span class="skill-tag">Records Management</span>
-                    <span class="skill-tag">Patron Research Support</span>
-                    <span class="skill-tag">Preservation Planning</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-        <h1 class="section-title">Contact</h1>
-        <p class="section-subtitle">Get in touch</p>
-        <div class="contact-grid">
-            <div class="contact-item">
-                <h3>Email</h3>
-                <p><a href="mailto:onadebanjo@ualr.edu">onadebanjo@ualr.edu</a></p>
-            </div>
-            <div class="contact-item">
-                <h3>Location</h3>
-                <p>Little Rock, AR</p>
-            </div>
-            <div class="contact-item">
-                <h3>LinkedIn</h3>
-                <p><a href="https://www.linkedin.com/in/oluseyi-noah-adebanjo/" target="_blank" rel="noopener noreferrer">oluseyi-noah-adebanjo</a></p>
-            </div>
-            <div class="contact-item">
-                <h3>ORCID</h3>
-                <p><a href="https://orcid.org/0009-0002-6367-5999" target="_blank" rel="noopener noreferrer">0009-0002-6367-5999</a></p>
-            </div>
-        </div>
-
-        <h2 class="awards-section-title">Awards & <span>Recognition</span></h2>
-        <div class="awards-grid">
-            <div class="award-item">
-                <div class="award-title">David Gracy II Society of Southwest Archivists Scholarship</div>
-                <div class="award-org">Society of Southwest Archivists</div>
-                <div class="award-year">2025</div>
-            </div>
-            <div class="award-item">
-                <div class="award-title">Code4Libraries Diversity Scholarship</div>
-                <div class="award-org">Code4Lib Community</div>
-                <div class="award-year">2025</div>
-            </div>
-            <div class="award-item">
-                <div class="award-title">Fred C. Williams Public History Scholarship</div>
-                <div class="award-org">University of Arkansas at Little Rock</div>
-                <div class="award-year">2025</div>
-            </div>
-            <div class="award-item">
-                <div class="award-title">Little Rock Nine Scholarship</div>
-                <div class="award-org">University of Arkansas at Little Rock</div>
-                <div class="award-year">2024, 2025</div>
-            </div>
-            <div class="award-item">
-                <div class="award-title">Objective Standard Institute Active Mind Scholarships</div>
-                <div class="award-org">TOS-Con Liberty Conference</div>
-                <div class="award-year">2019, 2020, 2024</div>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        function createTypewriter(elementId, items, startDelay) {
-            let index = 0, isDeleting = false, current = '';
-            function tick() {
-                const el = document.getElementById(elementId);
-                if (!el) return;
-                const target = items[index];
-                current = isDeleting
-                    ? target.substring(0, current.length - 1)
-                    : target.substring(0, current.length + 1);
-                el.textContent = current;
-                let speed = isDeleting ? 30 : 70;
-                if (!isDeleting && current === target) {
-                    speed = 2200; isDeleting = true;
-                } else if (isDeleting && current === '') {
-                    isDeleting = false;
-                    index = (index + 1) % items.length;
-                    speed = 400;
-                }
-                setTimeout(tick, speed);
-            }
-            setTimeout(tick, startDelay);
-        }
-
-        const interestedItems = ["Digital Preservation", "Childhood History", "AI & Machine Learning", "Blockchain Technology", "Public History", "Social Justice", "Hidden Histories"];
-        const skillsItems = ["Archival Processing", "Digital Assets Management", "Historical Research", "AI Tools Development", "Digital Exhibits", "FOIA Processing", "Python Programming"];
-        const awardsItems = ["David Gracy II Scholarship 2025", "Code4Lib Diversity Scholar 2025", "Fred C. Williams Scholar 2025", "Little Rock Nine Scholarship", "TOS-Con Active Mind Scholar"];
-
-        document.addEventListener('DOMContentLoaded', function () {
-            createTypewriter('interested-text', interestedItems, 800);
-            createTypewriter('skills-text', skillsItems, 1400);
-            createTypewriter('awards-text', awardsItems, 2000);
-
-            const sections = document.querySelectorAll('.section');
-            const navLinks = document.querySelectorAll('.nav-link');
-
-            function updateNav() {
-                let current = '';
-                sections.forEach(s => {
-                    if (window.scrollY + 100 >= s.offsetTop) current = s.id;
-                });
-                navLinks.forEach(l => {
-                    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
-                });
-            }
-            window.addEventListener('scroll', updateNav, { passive: true });
-            updateNav();
-
-            document.addEventListener('mousemove', function (e) {
-                const x = e.clientX / window.innerWidth;
-                const y = e.clientY / window.innerHeight;
-                document.querySelectorAll('.particle').forEach((p, i) => {
-                    const s = (i + 1) * 0.5;
-                    p.style.transform = `translate(${(x - 0.5) * s * 20}px, ${(y - 0.5) * s * 20}px)`;
-                });
-            });
-
-            // Hero video: scrubbed by horizontal mouse movement instead of autoplaying.
-            const heroVideo = document.getElementById('heroScrubVideo');
-            if (heroVideo) {
-                const SENSITIVITY = 0.8;
-                let prevX = null;
-                let targetTime = 0;
-                let seeking = false;
-
-                function seekTo(time) {
-                    seeking = true;
-                    heroVideo.currentTime = time;
-                }
-
-                heroVideo.addEventListener('seeked', function () {
-                    if (heroVideo.currentTime !== targetTime) {
-                        seekTo(targetTime);
-                    } else {
-                        seeking = false;
-                    }
-                });
-
-                window.addEventListener('mousemove', function (e) {
-                    if (!heroVideo.duration || isNaN(heroVideo.duration)) return;
-                    if (prevX === null) { prevX = e.clientX; return; }
-
-                    const delta = e.clientX - prevX;
-                    prevX = e.clientX;
-
-                    const offset = (delta / window.innerWidth) * SENSITIVITY * heroVideo.duration;
-                    targetTime = Math.min(Math.max(targetTime + offset, 0), heroVideo.duration);
-
-                    if (!seeking) seekTo(targetTime);
-                });
-            }
-        });
-    </script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('nav a.tab'));
+  var map={};tabs.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        tabs.forEach(function(a){a.removeAttribute('aria-current')});
+        var t=map[e.target.id];if(t)t.setAttribute('aria-current','true');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+})();
+</script>
 </body>
 </html>
